@@ -4,11 +4,7 @@ name: Angular CI/CD
 on:
   workflow_dispatch:
   push:
-    branches:
-      - issue2
   pull_request:
-    branches:
-      - issue2
 
 permissions:
   contents: read
