@@ -2,6 +2,7 @@
 name: Angular CI/CD
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - issue2
