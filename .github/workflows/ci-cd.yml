@@ -52,3 +52,11 @@ jobs:
           tags: |
             ghcr.io/mimmijoh/projektinhallinta:latest
             ghcr.io/mimmijoh/projektinhallinta:${{ github.sha }}
+      
+      
+      - name: Test published Docker image
+        if: github.event_name == 'push'
+        run: |
+          docker pull ghcr.io/mimmijoh/projektinhallinta:${{ github.sha }}
+          docker run -d -p 8080:80 --name angular-app ghcr.io/mimmijoh/projektinhallinta:${{ github.sha }}
+          curl --retry 10 --retry-delay 3 --retry-connrefused http://localhost:8080
